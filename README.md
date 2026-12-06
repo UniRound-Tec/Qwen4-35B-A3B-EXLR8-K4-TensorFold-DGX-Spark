@@ -4,7 +4,7 @@
 
 A pure-source, reproducible deployment recipe for [`ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4`](https://huggingface.co/ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4) paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) on a single **NVIDIA DGX Spark (GB10, 128 GiB unified memory)**. Built on [`ashhart/TensorFold`](https://github.com/ashhart/TensorFold) (`v0.6.5`, Apache-2.0) and the [`kindlingai/exlr8`](https://github.com/kindlingai/exlr8) (`exlr8-v4` / `pmcgx`) specification — **zero prebuilt binary `.so` blobs, zero target Q4 requantization, and zero model weights or secrets included.**
 
-![Qwen4-35B-A3B EXLR8-K4-V4 Agent-Trace Calibration & KL Comparison](assets/kl_comparison_k4.png)
+![Qwen4-35B-A3B EXLR8-K4-V4 on One DGX Spark — Decode, Prefill & Agent-Trace Calibration](assets/promo-banner.png)
 
 [Performance](#performance) · [What's Included](#whats-included) · [Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Validation](docs/VALIDATION.md) · [Attribution & Licenses](#attribution-and-licenses)
 
@@ -37,6 +37,10 @@ A pure-source, reproducible deployment recipe for [`ZOFAR-LAB/Qwen4-35B-A3B-EXLR
 | **Multi-Turn & Vision Prefix Cache** | **`99.56% – 99.73%`** hit rate (`prefill ≈ 0.044–0.053 s`) | Includes `<think>`, `tool_calls`, images (ViT skipped on hit), concurrent streams, and zero cross-image collision |
 
 Full tables, raw JSON evidence, and quantization KL evaluations are in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) and [`evidence/`](evidence/).
+
+### Quantization Fidelity (`pmcgx k4` vs. Upstream Official `mul1 k4`)
+
+![Qwen4-35B-A3B EXLR8-K4-V4 Agent-Trace Calibration & KL Comparison](assets/kl_comparison_k4.png)
 
 ---
 

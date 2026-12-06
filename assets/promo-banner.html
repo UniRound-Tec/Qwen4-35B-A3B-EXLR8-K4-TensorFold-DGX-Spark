@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280, initial-scale=1" />
+<title>Qwen4-35B-A3B EXLR8-K4-V4 — One DGX Spark</title>
+<style>
+  :root {
+    --paper: #F7F7F4;
+    --surface: #FFFFFF;
+    --ink: #141619;
+    --ink-2: #434956;
+    --ink-3: #6B7280;
+    --rule: #E2E4E9;
+    --rule-strong: #C9CDD6;
+    --gold: #B38023;
+    --gold-bright: #D4A442;
+    --gold-soft: #FBF5E6;
+    --gold-line: #E6D2A2;
+    --cobalt: #1D4ED8;
+    --cobalt-soft: #EEF4FF;
+    --cobalt-line: #C7DBFE;
+    --emerald: #15803D;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .poster {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    padding: 32px 46px 26px 46px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 18px;
+    background:
+      radial-gradient(660px 440px at 80% 28%, rgba(212, 164, 66, 0.14), transparent 70%),
+      radial-gradient(500px 360px at 78% 80%, rgba(29, 78, 216, 0.06), transparent 72%),
+      var(--paper);
+  }
+
+  .poster::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  /* ================= HEADER ================= */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .title-block h1 {
+    font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .title-block .subtitle {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .spark-stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .spark-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+  }
+
+  .spark-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F3D179, #B38023);
+    box-shadow: 0 0 0 3px rgba(212, 164, 66, 0.28);
+  }
+
+  .spark-spec {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ================= MAIN TWO-ZONE BODY ================= */
+  .main {
+    display: grid;
+    grid-template-columns: 1.07fr 0.93fr;
+    gap: 40px;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  /* LEFT: Performance Ledger */
+  .ledger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .metric-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .metric-row {
+    display: grid;
+    grid-template-columns: 132px 1fr 196px;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .metric-row:last-child {
+    border-bottom: none;
+  }
+
+  .metric-val {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .metric-val.hero-num { color: var(--cobalt); }
+  .metric-val.gold-num { color: var(--gold); }
+  .metric-val.emerald-num { color: var(--emerald); }
+
+  .metric-val .unit {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-left: 3px;
+  }
+
+  .bar-track {
+    height: 8.5px;
+    background: #E9ECF1;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1D4ED8, #3B82F6);
+  }
+
+  .bar-fill.gold { background: linear-gradient(90deg, #A4731E, #D4A442); }
+  .bar-fill.slate { background: #64748B; }
+  .bar-fill.emerald { background: linear-gradient(90deg, #15803D, #22C55E); }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .metric-label small {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-top: 1px;
+  }
+
+  .prefill-group {
+    padding-top: 11px;
+    border-top: 1.5px solid var(--rule-strong);
+  }
+
+  /* RIGHT: Hardware Hero + Agent Calibration Focus */
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .hardware-stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(145deg, #FFFFFF 0%, #FBF7EC 100%);
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    padding: 15px 20px 14px 20px;
+    overflow: hidden;
+  }
+
+  .hardware-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 2;
+  }
+
+  .cap-title {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cap-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .hardware-svg-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .hardware-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    z-index: 2;
+  }
+
+  .hw-stat {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hw-stat strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Agent Calibration Spotlight */
+  .agent-panel {
+    background: var(--surface);
+    border: 1px solid var(--cobalt-line);
+    border-left: 4px solid var(--cobalt);
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .agent-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .agent-title {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .agent-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .agent-desc {
+    font-size: 13px;
+    line-height: 1.42;
+    color: var(--ink-2);
+  }
+
+  .calib-bar {
+    display: flex;
+    height: 21px;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .seg-ost  { width: 12.5%; background: #1E3A8A; color: #FFF; display: flex; align-items: center; justify-content: center; }
+  .seg-gatc { width: 12.5%; background: #1D4ED8; color: #FFF; display: flex; align-items: center; justify-content: center; border-left: 1.5px solid #FFF; }
+  .seg-nemo { width: 12.5%; background: #0284C7; color: #FFF; display: flex; align-items: center; justify-content: center; border-left: 1.5px solid #FFF; }
+  .seg-pub  { width: 62.5%; background: #E9ECF1; color: var(--ink-2); display: flex; align-items: center; justify-content: center; border-left: 1.5px solid #FFF; }
+
+  .agent-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .kpi-num {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .kpi-num.good { color: var(--emerald); }
+  .kpi-num.blue { color: var(--cobalt); }
+
+  .kpi-lbl {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* ================= FOOTER ================= */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .footer strong {
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <!-- Header -->
+  <header class="header">
+    <div class="title-block">
+      <h1>Qwen4-35B-A3B EXLR8-K4-V4</h1>
+      <div class="subtitle">20-bit pmcgx K4 trellis quantization, lossless DFlash2 speculation &amp; multimodal serving on TensorFold</div>
+    </div>
+    <div class="spark-stamp">
+      <div class="spark-badge">
+        <span class="spark-dot"></span>
+        <span>One DGX Spark</span>
+      </div>
+      <div class="spark-spec">Single GB10, TP=1, 128 GiB Unified, 2200 MHz Cap</div>
+    </div>
+  </header>
+
+  <!-- Main Two-Zone Architectural Layout -->
+  <main class="main">
+    <!-- LEFT: Decode & Prefill Performance Ledger -->
+    <section class="ledger">
+      <div>
+        <div class="section-head">
+          <div class="section-title">Decode throughput</div>
+          <div class="section-note">Single stream, cached=0, T=0, lossless DFlash2</div>
+        </div>
+        <div class="metric-list">
+          <div class="metric-row">
+            <div class="metric-val hero-num">253<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+            <div class="metric-label">Math reasoning<small>GSM8K w/ &lt;think&gt; (AL 7.16)</small></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-val hero-num">215<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+            <div class="metric-label">Vision PNG QA<small>256×256 short (long 159 tok/s)</small></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-val hero-num">183<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+            <div class="metric-label">Python coding<small>LRU + unit tests (AL 5.03)</small></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-val">104<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:41%"></div></div>
+            <div class="metric-label">Technical prose<small>4-topic EN mean (ZH 141 tok/s)</small></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-val">62.2<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:24.6%"></div></div>
+            <div class="metric-label">Bare K=0 decode<small>No drafter (16.1 ms/step)</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prefill-group">
+        <div class="section-head">
+          <div class="section-title">Prefill &amp; prefix cache</div>
+          <div class="section-note">B16 HC prefill fusion, 1M context, 12 slots</div>
+        </div>
+        <div class="metric-list">
+          <div class="metric-row">
+            <div class="metric-val gold-num">4,184<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:90%"></div></div>
+            <div class="metric-label">Cold prefill 8K<small>draft=True (32K at 4,086 tok/s)</small></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-val gold-num">4,632<span class="unit">tok/s</span></div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:100%"></div></div>
+            <div class="metric-label">Cold prefill 4K<small>draft=False (+17% gain at 32K)</small></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-val emerald-num">99.7<span class="unit">% hit</span></div>
+            <div class="bar-track"><div class="bar-fill emerald" style="width:99.7%"></div></div>
+            <div class="metric-label">Multi-turn + vision<small>0.045 s warm prefill, 0 ViT rerun</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Hardware Hero + Agent Calibration Spotlight -->
+    <section class="right-col">
+      <div class="hardware-stage">
+        <div class="hardware-top">
+          <div class="cap-title">One desktop node, full stack</div>
+          <div class="cap-sub">No target Q4 requant · mlock PLE</div>
+        </div>
+
+        <div class="hardware-svg-wrap">
+          <svg viewBox="0 0 480 184" width="460" height="176" role="img" aria-label="Isometric DGX Spark hardware cube">
+            <defs>
+              <linearGradient id="goldTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EED28C"/>
+                <stop offset="52%" stop-color="#CFA043"/>
+                <stop offset="100%" stop-color="#B07D20"/>
+              </linearGradient>
+              <linearGradient id="goldLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C89738"/>
+                <stop offset="100%" stop-color="#8C6118"/>
+              </linearGradient>
+              <linearGradient id="darkFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22262E"/>
+                <stop offset="100%" stop-color="#13161B"/>
+              </linearGradient>
+              <linearGradient id="traceFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.12"/>
+                <stop offset="68%" stop-color="#1D4ED8" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#D4A442" stop-opacity="0.95"/>
+              </linearGradient>
+              <pattern id="sparkLattice" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="skewY(-24)">
+                <path d="M 0 5.5 L 5.5 0 L 11 5.5 L 5.5 11 Z" fill="none" stroke="#C69537" stroke-width="0.95" stroke-opacity="0.62"/>
+              </pattern>
+            </defs>
+
+            <!-- Incoming agent trace streams -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M 16 86 C 66 86, 88 74, 134 74" stroke="url(#traceFlow)" stroke-width="2.4"/>
+              <path d="M 28 106 C 76 106, 94 92, 134 92" stroke="url(#traceFlow)" stroke-width="2.0"/>
+              <path d="M 42 126 C 88 126, 100 110, 134 110" stroke="url(#traceFlow)" stroke-width="1.6"/>
+              <circle cx="16" cy="86" r="3.2" fill="#1D4ED8"/>
+              <circle cx="28" cy="106" r="2.8" fill="#2563EB"/>
+              <circle cx="42" cy="126" r="2.4" fill="#0284C7"/>
+            </g>
+
+            <!-- Grounded architectural shadow -->
+            <polygon points="244,174 378,126 264,86 132,132" fill="#141619" fill-opacity="0.09"/>
+
+            <!-- Isometric DGX Spark Desktop Cube -->
+            <polygon points="248,16 368,60 258,102 138,58" fill="url(#goldTop)" stroke="#F6E3B4" stroke-width="1.2"/>
+            <polygon points="248,28 348,64 258,96 158,60" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"/>
+            <polygon points="138,58 258,102 258,154 138,110" fill="url(#goldLeft)" stroke="#DFB864" stroke-width="0.9"/>
+            <polygon points="258,102 368,60 368,112 258,154" fill="url(#darkFront)" stroke="#C89738" stroke-width="1.4"/>
+            <polygon points="264,106 362,68 362,107 264,145" fill="url(#sparkLattice)"/>
+            <!-- Illuminated chamfer indicator + engraved isometric label -->
+            <line x1="154" y1="106" x2="180" y2="115.5" stroke="#FCE8B2" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="154" y="96" fill="#F8E7BA" fill-opacity="0.88" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" transform="matrix(1, 0.366, 0, 1, 0, -56)">DGX SPARK</text>
+
+            <!-- Outbound token stream -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M 374 84 C 408 84, 424 76, 462 76" stroke="#B38023" stroke-width="2.2" stroke-opacity="0.82"/>
+              <path d="M 374 98 C 408 98, 424 106, 462 106" stroke="#1D4ED8" stroke-width="2.0" stroke-opacity="0.72"/>
+              <circle cx="462" cy="76" r="3.2" fill="#B38023"/>
+              <circle cx="462" cy="106" r="3.0" fill="#1D4ED8"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hardware-pills">
+          <div class="hw-stat"><strong>21.2 GiB</strong> GPU (+vision)</div>
+          <div class="hw-stat"><strong>80.8 GiB</strong> FP8 KV (~6.5M)</div>
+          <div class="hw-stat"><strong>517 tok/s</strong> C=12 agg.</div>
+        </div>
+      </div>
+
+      <!-- Calibrated for Agents Spotlight -->
+      <div class="agent-panel">
+        <div class="agent-top">
+          <div class="agent-title">Calibrated specifically for agents</div>
+          <div class="agent-tag">37.4% Agent Traces</div>
+        </div>
+        <div class="agent-desc">
+          360 of 962 Hessian calibration rows target multi-turn coding, diff loops, and tool schemas (<strong>Open-SWE-Traces</strong>, <strong>GATC</strong>, <strong>Nemotron</strong>) with 20-bit <code>pmcgx</code> pair trellis encoding.
+        </div>
+        <div class="calib-bar">
+          <div class="seg-ost">SWE 120</div>
+          <div class="seg-gatc">GATC 120</div>
+          <div class="seg-nemo">Nemo 120</div>
+          <div class="seg-pub">602 General Public Rows (62.6%)</div>
+        </div>
+        <div class="agent-kpis">
+          <div>
+            <div class="kpi-num good">96.29%</div>
+            <div class="kpi-lbl">Assistant Top-1 (+0.12 pp)</div>
+          </div>
+          <div>
+            <div class="kpi-num blue">0.0161</div>
+            <div class="kpi-lbl">Reasoning KL (-41% vs avg)</div>
+          </div>
+          <div>
+            <div class="kpi-num blue">0.0165</div>
+            <div class="kpi-lbl">Code KL (-40% vs avg)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div><strong>Weights:</strong> ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4 &nbsp;|&nbsp; <strong>Drafter:</strong> RadixArk/Qwen4-35B-A3B-Dflash2</div>
+    <div>Built on <strong>TensorFold</strong> (Apache-2.0) &amp; <strong>kindlingai/exlr8</strong> v4 spec (pure source, 0 binaries)</div>
+  </footer>
+</div>
+</body>
+</html>

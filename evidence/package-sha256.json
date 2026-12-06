@@ -1,5 +1,5 @@
 {
-  "file_count": 518,
+  "file_count": 520,
   "files": {
     ".dockerignore": {
       "sha256": "a801b4effc772260a846833c5b6afc225bb144cc37e9aa158f3426f49e4a83da",
@@ -22,8 +22,8 @@
       "size": 11358
     },
     "README.md": {
-      "sha256": "ac147ae9ffb11fe127f37b6911866a427d6db3d7cbc1bb6234e72de7edbff119",
-      "size": 8421
+      "sha256": "a3a30e35f048b371a5ed98e95d03c4f0a4ac0e9541e429298619a4b5dd421866",
+      "size": 8611
     },
     "THIRD_PARTY_NOTICES.md": {
       "sha256": "beacf292911935b217989cc33c165197997dc1335950275707561a779d7604d4",
@@ -32,6 +32,14 @@
     "assets/kl_comparison_k4.png": {
       "sha256": "c9f17fc0f54d7468cb997e664801a2b62748dcbb26b31a282a80e7ece0e89bd0",
       "size": 553245
+    },
+    "assets/promo-banner.html": {
+      "sha256": "e8858396ab8cc81ed06b9acdf84133317b94e4d3b39f6732d24d97bb4b8ed6ec",
+      "size": 19473
+    },
+    "assets/promo-banner.png": {
+      "sha256": "37106cfc0ce3b61b5d10d9c342057841ca5ac6782208927fc60e1888e261fe63",
+      "size": 852099
     },
     "config/defaults.json": {
       "sha256": "fe3c0e11d5d7ae203bde9cceaeed8d4c5200c7437c34aba2c7397f465531939a",
@@ -2075,5 +2083,5 @@
     }
   },
   "generated_at_utc": "2026-12-06T06:09:13Z",
-  "total_bytes": 7458224
+  "total_bytes": 8329986
 }
