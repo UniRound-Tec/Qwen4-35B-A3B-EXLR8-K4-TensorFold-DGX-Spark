@@ -70,6 +70,9 @@ huggingface-cli download RadixArk/Qwen4-35B-A3B-Dflash2 --revision cb9d9b21 --lo
 ### 2. Docker Deployment (Single DGX Spark)
 
 ```bash
+git clone https://github.com/UniRound-Tec/Qwen4-35B-A3B-EXLR8-K4-TensorFold-DGX-Spark.git
+cd Qwen4-35B-A3B-EXLR8-K4-TensorFold-DGX-Spark
+
 bash quickstart.sh init
 # Edit config/local.json to point `model_dir` and `draft_dir` to your local weight folders.
 # Set `api_key_file` to reuse an existing key, or leave empty to generate a 0600 key automatically.

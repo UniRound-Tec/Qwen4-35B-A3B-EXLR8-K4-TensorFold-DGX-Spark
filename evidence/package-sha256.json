@@ -22,8 +22,8 @@
       "size": 11358
     },
     "README.md": {
-      "sha256": "ed7b88c92c039fa999c8cbf835e8147f1e0b2e2a1210a6eb9bcf9dd4169fbed5",
-      "size": 8611
+      "sha256": "7d3cfbb05e8e24a99017dc71e53351163ee487cc80d91f28bc7c11fdca7df629",
+      "size": 8749
     },
     "THIRD_PARTY_NOTICES.md": {
       "sha256": "beacf292911935b217989cc33c165197997dc1335950275707561a779d7604d4",
@@ -2083,5 +2083,5 @@
     }
   },
   "generated_at_utc": "2026-12-06T06:09:13Z",
-  "total_bytes": 8063299
+  "total_bytes": 8063437
 }
