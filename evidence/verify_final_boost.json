@@ -1,0 +1,286 @@
+{
+  "timestamp": 1796477126,
+  "checks": {
+    "sampled_keyed_exact_match": true,
+    "vision_greedy_exact_all_mod4": true,
+    "vision_mod4_details": [
+      {
+        "prompt_tokens": 118,
+        "mod4": 2,
+        "exact": true
+      },
+      {
+        "prompt_tokens": 119,
+        "mod4": 3,
+        "exact": true
+      },
+      {
+        "prompt_tokens": 121,
+        "mod4": 1,
+        "exact": true
+      },
+      {
+        "prompt_tokens": 123,
+        "mod4": 3,
+        "exact": true
+      }
+    ],
+    "max_tokens_1_text": true,
+    "max_tokens_1_vision": true,
+    "multiturn_prefix_cache": {
+      "cached_tokens": 302,
+      "exact_vs_serial": false,
+      "decode_tps": 91.38
+    },
+    "json_schema": {
+      "status": 200,
+      "parsed": {
+        "name": "NVIDIA GB10",
+        "sm_count": 48,
+        "memory_gb": 128
+      }
+    },
+    "tool_calling": {
+      "status": 200,
+      "has_tool_call": true,
+      "tool_calls": [
+        {
+          "id": "call_951f7e21ae7b4bf2941cd23c",
+          "type": "function",
+          "function": {
+            "name": "get_cluster_temp",
+            "arguments": "{\"node\":\"spark03\",\"unit\":\"celsius\"}"
+          }
+        }
+      ]
+    },
+    "malformed_request_400": {
+      "status": 400,
+      "error": {
+        "error": {
+          "message": "messages must be a list",
+          "type": "invalid_request_error"
+        }
+      }
+    }
+  },
+  "multi_en_t0": [
+    {
+      "name": "EN_TECH_1_GPU",
+      "prompt_tokens": 85,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 2.2048,
+      "prefill_s": 0.0872,
+      "decode_s": 1.8914,
+      "decode_tps": 100.98,
+      "tok_per_round": 2.449,
+      "ms_per_round": 24.25,
+      "rounds": 78,
+      "accepted": 113,
+      "drafted": 275,
+      "token_sha": "3f7092390681",
+      "token_ids": [],
+      "content_preview": "# Modern NVIDIA GPU Architecture: A Technical Overview\n\n## Memory Hierarchy\n\nModern NVIDIA GPUs (Ampere/Hopper/Blackwell) organize memory in",
+      "tool_calls": null
+    },
+    {
+      "name": "EN_TECH_2_RAFT",
+      "prompt_tokens": 91,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 2.0709,
+      "prefill_s": 0.0889,
+      "decode_s": 1.968,
+      "decode_tps": 97.05,
+      "tok_per_round": 2.418,
+      "ms_per_round": 24.91,
+      "rounds": 79,
+      "accepted": 112,
+      "drafted": 286,
+      "token_sha": "e4bf23520fbb",
+      "token_ids": [],
+      "content_preview": "# Raft vs. Multi-Paxos: A Detailed Technical Comparison\n\nBoth Raft and Multi-Paxos solve the same fundamental problem—replicating a log acro",
+      "tool_calls": null
+    },
+    {
+      "name": "EN_TECH_3_VM",
+      "prompt_tokens": 88,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 1.9235,
+      "prefill_s": 0.0924,
+      "decode_s": 1.8238,
+      "decode_tps": 104.73,
+      "tok_per_round": 2.581,
+      "ms_per_round": 24.65,
+      "rounds": 74,
+      "accepted": 117,
+      "drafted": 273,
+      "token_sha": "32214fd077c9",
+      "token_ids": [],
+      "content_preview": "# Modern Linux Kernel Virtual Memory: THP, Page Walks, TLB Shootdowns & NUMA Balancing Under Pressure\n\n## 1. Multi-Size Transparent Huge Pag",
+      "tool_calls": null
+    },
+    {
+      "name": "EN_TECH_4_SSA",
+      "prompt_tokens": 92,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 1.7884,
+      "prefill_s": 0.0892,
+      "decode_s": 1.6851,
+      "decode_tps": 113.35,
+      "tok_per_round": 2.938,
+      "ms_per_round": 25.92,
+      "rounds": 65,
+      "accepted": 126,
+      "drafted": 287,
+      "token_sha": "6befaeae1519",
+      "token_ids": [],
+      "content_preview": "# End-to-End Compilation Pipeline of an Optimizing SSA Backend\n\n## High-Level Overview\n\nThe backend transforms a target-independent, SSA-for",
+      "tool_calls": null
+    },
+    {
+      "name": "ZH_TECH_2_DB",
+      "prompt_tokens": 91,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 1.4749,
+      "prefill_s": 0.0936,
+      "decode_s": 1.3502,
+      "decode_tps": 141.46,
+      "tok_per_round": 3.537,
+      "ms_per_round": 25.0,
+      "rounds": 54,
+      "accepted": 137,
+      "drafted": 239,
+      "token_sha": "119dc689ea2b",
+      "token_ids": [],
+      "content_preview": "# 现代分布式列式数据库核心机制深度剖析\n\n---\n\n## 一、向量化执行引擎（Vectorized Execution Engine）\n\n### 1.1 核心思想：从\"一次一行\"到\"一次一批\"\n\n```\n┌────────────────────────────────────",
+      "tool_calls": null
+    }
+  ],
+  "sampled_t1": [
+    {
+      "name": "SAMPLED_EN_S42",
+      "prompt_tokens": 72,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 2.3696,
+      "prefill_s": 0.0823,
+      "decode_s": 2.246,
+      "decode_tps": 85.04,
+      "tok_per_round": 1.99,
+      "ms_per_round": 23.4,
+      "rounds": 96,
+      "accepted": 95,
+      "drafted": 244,
+      "token_sha": "aed4d6b5218b",
+      "content_preview": "# Modern NVIDIA GPU Architecture: Four Deep-Dive Topics\n\n---\n\n## 1. Memory Hierarchy\n\nModern NVIDIA GPUs (Ampere, Ada Lovelace, Hopper) expo",
+      "tool_calls": null
+    },
+    {
+      "name": "SAMPLED_EN_S43",
+      "prompt_tokens": 77,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 2.0176,
+      "prefill_s": 0.0903,
+      "decode_s": 1.9205,
+      "decode_tps": 99.45,
+      "tok_per_round": 2.358,
+      "ms_per_round": 23.71,
+      "rounds": 81,
+      "accepted": 110,
+      "drafted": 230,
+      "token_sha": "084d2660fac4",
+      "content_preview": "# Raft vs. Multi-Paxos: A Detailed Technical Comparison\n\n## 1. Foundational Architecture\n\n### Raft\nRaft is designed from the ground up aroun",
+      "tool_calls": null
+    },
+    {
+      "name": "SAMPLED_ZH_S42",
+      "prompt_tokens": 78,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 1.6379,
+      "prefill_s": 0.0843,
+      "decode_s": 1.5173,
+      "decode_tps": 125.88,
+      "tok_per_round": 3.183,
+      "ms_per_round": 25.29,
+      "rounds": 60,
+      "accepted": 131,
+      "drafted": 244,
+      "token_sha": "51e7035c2f22",
+      "content_preview": "# 现代分布式列式数据库核心机制深度剖析\n\n---\n\n## 一、向量化执行引擎 (Vectorized Execution Engine)\n\n### 1.1 传统火山模型 vs 向量化模型\n\n```\n┌───────────────────────────────────────",
+      "tool_calls": null
+    },
+    {
+      "name": "SAMPLED_CODE_S42",
+      "prompt_tokens": 56,
+      "cached": 0,
+      "completion_tokens": 192,
+      "wall_s": 1.6441,
+      "prefill_s": 0.0724,
+      "decode_s": 1.5416,
+      "decode_tps": 123.9,
+      "tok_per_round": 3.131,
+      "ms_per_round": 25.27,
+      "rounds": 61,
+      "accepted": 130,
+      "drafted": 264,
+      "token_sha": "97701d8478e6",
+      "content_preview": "# Thread-Safe Token Bucket Rate Limiter in Python\n\n## Implementation\n\n```python\n\"\"\"\nToken Bucket Rate Limiter — Thread-safe implementation u",
+      "tool_calls": null
+    },
+    {
+      "name": "SAMPLED_GSM_S42",
+      "prompt_tokens": 82,
+      "cached": 0,
+      "completion_tokens": 384,
+      "wall_s": 2.0515,
+      "prefill_s": 0.0909,
+      "decode_s": 1.9304,
+      "decode_tps": 198.4,
+      "tok_per_round": 5.394,
+      "ms_per_round": 27.19,
+      "rounds": 71,
+      "accepted": 312,
+      "drafted": 396,
+      "token_sha": "07903107b083",
+      "content_preview": "## Setting Up\n\nAverage speed is **total distance ÷ total time** — not the average of the two speeds.\n\n**Outbound leg:**\n$$t_1 = \\frac{180 \\t",
+      "tool_calls": null
+    },
+    {
+      "name": "SAMPLED_VISION_S42",
+      "prompt_tokens": 121,
+      "cached": 0,
+      "completion_tokens": 160,
+      "wall_s": 1.2878,
+      "prefill_s": 0.1153,
+      "decode_s": 1.1485,
+      "decode_tps": 138.44,
+      "tok_per_round": 3.457,
+      "ms_per_round": 24.97,
+      "rounds": 46,
+      "accepted": 113,
+      "drafted": 195,
+      "token_sha": "65b0137e2bb4",
+      "content_preview": "This image displays a square grid divided into four equal quadrants, each filled with a solid, distinct color. The entire image is composed ",
+      "tool_calls": null
+    }
+  ],
+  "concurrency": {
+    "C=2": {
+      "wall_s": 4.043,
+      "total_completion_tokens": 320,
+      "aggregate_tok_s": 79.15
+    },
+    "C=4": {
+      "wall_s": 5.056,
+      "total_completion_tokens": 640,
+      "aggregate_tok_s": 126.58
+    }
+  }
+}

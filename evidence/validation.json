@@ -1,0 +1,27 @@
+{
+  "validated_at_utc": "2026-12-06T06:09:13Z",
+  "validation_scope": "offline-cpu-static-and-live-source-sha-parity",
+  "gpu_initialized": false,
+  "live_container_touched": false,
+  "defaults_json_sha256": "fe3c0e11d5d7ae203bde9cceaeed8d4c5200c7437c34aba2c7397f465531939a",
+  "defaults_matches_live_spark": true,
+  "runtime_contract": {
+    "cpu_runtime_contract": true,
+    "python_version": "3.13.5",
+    "python_files_parsed": 410,
+    "cuda_cpp_sources": 55,
+    "prebuilt_so_count": 0,
+    "gpu_initialized": false
+  },
+  "bash_syntax_checks": {
+    "quickstart.sh": "ok",
+    "scripts/serve_direct.sh": "ok"
+  },
+  "unittest_passed": true,
+  "unittest_summary": "OK",
+  "unvalidated_boundaries": [
+    "fresh public NGC base image build with INSTALL_DEPS=1",
+    "non-GB10 GPU SKUs (e.g., RTX 5090 sm_120)",
+    "full 1M single-stream prefill stress test"
+  ]
+}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+vendor/tensorfold/** -text
+quickstart.sh text eol=lf
+scripts/*.sh text eol=lf

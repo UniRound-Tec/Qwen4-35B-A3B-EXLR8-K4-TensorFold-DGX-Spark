@@ -1,0 +1,60 @@
+{
+  "snapshot_date": "2026-12-06",
+  "deployment_mode": "single-node-tp1",
+  "target_hardware_validated": "1x NVIDIA DGX Spark (GB10, sm_121, 128 GiB unified memory, 64 KiB page Linux kernel 7.0.0-1019-nvidia-64k, GPU clock cap 2200 MHz)",
+  "tensorfold": {
+    "repo": "https://github.com/ashhart/TensorFold",
+    "base_version": "0.6.5",
+    "license": "Apache-2.0",
+    "local_modifications": true,
+    "vendored_files": 478,
+    "prebuilt_binaries": 0
+  },
+  "exlr8_spec": {
+    "repo": "https://github.com/kindlingai/exlr8",
+    "commit": "4376bd61",
+    "format": "exlr8-v4",
+    "codebook": "pmcgx"
+  },
+  "gr8_reference": {
+    "repo": "https://github.com/kindlingai/gr8",
+    "license": "MIT",
+    "role": "EXLR8 codebook and kernel conventions reference"
+  },
+  "z_lab_dflash": {
+    "repo": "https://github.com/z-lab/dflash",
+    "license": "MIT",
+    "role": "Vendored MLX DFlash reference inherited from TensorFold"
+  },
+  "base_model": {
+    "repo": "Qwen/Qwen4-35B-A3B",
+    "revision": "04cbdb17f3178938b2528c7056c7115056fa285c",
+    "license": "Apache-2.0"
+  },
+  "quantized_model": {
+    "repo": "ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4",
+    "url": "https://huggingface.co/ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4",
+    "variant": "k4 (pmcgx, 4.00 bpw, no MTP)",
+    "release_set_id": "156a166c9c01e04d9dc0ecd4642836778fec2ba72c5f991176875963e3c5af03",
+    "license": "Apache-2.0"
+  },
+  "drafter": {
+    "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "url": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2",
+    "revision": "cb9d9b21",
+    "model_safetensors_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "model_safetensors_bytes": 790326352
+  },
+  "runtime_stack_validated": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "triton": "3.7.1",
+    "transformers": "5.18.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.2",
+    "xgrammar": "0.2.8"
+  },
+  "default_public_base_image": "nvcr.io/nvidia/pytorch:26.07-py3",
+  "public_base_image_revalidated": false
+}

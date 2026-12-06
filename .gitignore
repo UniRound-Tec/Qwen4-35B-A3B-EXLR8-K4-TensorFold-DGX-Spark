@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.so
+config/local.json
+private/
+cuda_cache/
+triton_cache/
+torch_ext/
+logs/
+.pytest_cache/
+.DS_Store

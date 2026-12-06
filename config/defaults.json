@@ -1,0 +1,21 @@
+{
+  "draft_policy": "fcost7:0.065",
+  "draft_conc_slope": 0.0,
+  "draft_edge": 1.0,
+  "draft_noise": 0.7,
+  "draft_beta": 0.0,
+  "fnc_zero": 0.0,
+  "draft_decay": 1.0,
+  "draft_k1_floor": 0.08,
+  "b16_hcfuse": true,
+  "hc_fp8": true,
+  "hc_tp_shard": false,
+  "b16_cublas_prefill": true,
+  "prefill_fp8": true,
+  "exl3_dec": true,
+  "exl3_fuse": 1,
+  "exl3_loads": 1,
+  "exl3_order": true,
+  "dense_k4_fast": false,
+  "dense_bf16_prefill": true
+}

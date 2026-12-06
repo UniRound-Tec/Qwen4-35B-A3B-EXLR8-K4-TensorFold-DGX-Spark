@@ -1,0 +1,44 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B@04cbdb17",
+  "date": "2026-12-04",
+  "experts_per_layer": 32,
+  "selected_recipe": {
+    "codebook": "pmcgx",
+    "widths": [4, 3],
+    "diag_floor": 1e-3,
+    "golden_g": true,
+    "golden_iters": 8,
+    "h_weight_g": true,
+    "refine_scales": true,
+    "weighted_viterbi": false,
+    "cd_passes": 1,
+    "post_encode_healing": "qheal (full 40-layer KL distillation on norms + expert side vectors)"
+  },
+  "layer_000_linear_attention": {
+    "heldout_tokens_range": [7600, 15103],
+    "results": [
+      {"name": "mcg_k4_base", "sec": 19.9, "proxy_g": 0.00075, "proxy_u": 0.00094, "proxy_d": 0.00196, "ho_e2e_nmse": 0.001717, "ho_g": 0.00051, "ho_u": 0.00063},
+      {"name": "pmcgx_k4_base", "sec": 163.7, "proxy_g": 0.00074, "proxy_u": 0.00092, "proxy_d": 0.00194, "ho_e2e_nmse": 0.001698, "ho_g": 0.00050, "ho_u": 0.00062},
+      {"name": "pmcgx_k4_floor_goldH", "sec": 175.6, "proxy_g": 0.00074, "proxy_u": 0.00093, "proxy_d": 0.00194, "ho_e2e_nmse": 0.001698, "ho_g": 0.00050, "ho_u": 0.00062},
+      {"name": "pmcgx_k4_refscale", "sec": 176.0, "proxy_g": 0.00074, "proxy_u": 0.00092, "proxy_d": 0.00194, "ho_e2e_nmse": 0.001696, "ho_g": 0.00050, "ho_u": 0.00062},
+      {"name": "pmcgx_k4_wvit_ref", "sec": 188.2, "proxy_g": 0.00079, "proxy_u": 0.00099, "proxy_d": 0.00194, "ho_e2e_nmse": 0.001719, "ho_g": 0.00054, "ho_u": 0.00066, "note": "REGRESSED: rejected"},
+      {"name": "pmcgx_k4_cd2_ref", "sec": 290.6, "proxy_g": 0.00073, "proxy_u": 0.00092, "proxy_d": 0.00193, "ho_e2e_nmse": 0.001689, "ho_g": 0.00050, "ho_u": 0.00061, "note": "+65% time for -0.41% on L00, -0.07% on L03"},
+      {"name": "pmcgx_k4_all", "sec": 313.5, "proxy_g": 0.00079, "proxy_u": 0.00099, "proxy_d": 0.00194, "ho_e2e_nmse": 0.001716, "ho_g": 0.00054, "ho_u": 0.00066, "note": "hurt by wvit"},
+      {"name": "pmcgx_k3_base", "sec": 286.0, "proxy_g": 0.00286, "proxy_u": 0.00358, "proxy_d": 0.00745, "ho_e2e_nmse": 0.006546, "ho_g": 0.00195, "ho_u": 0.00240},
+      {"name": "pmcgx_k3_refscale", "sec": 307.8, "proxy_g": 0.00285, "proxy_u": 0.00357, "proxy_d": 0.00745, "ho_e2e_nmse": 0.006546, "ho_g": 0.00194, "ho_u": 0.00239}
+    ]
+  },
+  "layer_003_indexed_attention": {
+    "heldout_tokens_range": [8148, 17856],
+    "results": [
+      {"name": "mcg_k4_base", "sec": 21.1, "proxy_g": 0.00106, "proxy_u": 0.00160, "proxy_d": 0.00316, "ho_e2e_nmse": 0.004606, "ho_g": 0.00102, "ho_u": 0.00155},
+      {"name": "pmcgx_k4_base", "sec": 164.1, "proxy_g": 0.00105, "proxy_u": 0.00158, "proxy_d": 0.00313, "ho_e2e_nmse": 0.004558, "ho_g": 0.00101, "ho_u": 0.00153},
+      {"name": "pmcgx_k4_floor_goldH", "sec": 176.0, "proxy_g": 0.00105, "proxy_u": 0.00158, "proxy_d": 0.00313, "ho_e2e_nmse": 0.004559, "ho_g": 0.00101, "ho_u": 0.00153},
+      {"name": "pmcgx_k4_refscale", "sec": 176.8, "proxy_g": 0.00105, "proxy_u": 0.00158, "proxy_d": 0.00312, "ho_e2e_nmse": 0.004556, "ho_g": 0.00101, "ho_u": 0.00153},
+      {"name": "pmcgx_k4_wvit_ref", "sec": 187.5, "proxy_g": 0.00109, "proxy_u": 0.00164, "proxy_d": 0.00313, "ho_e2e_nmse": 0.004618, "ho_g": 0.00105, "ho_u": 0.00159, "note": "REGRESSED: rejected"},
+      {"name": "pmcgx_k4_cd2_ref", "sec": 291.1, "proxy_g": 0.00105, "proxy_u": 0.00158, "proxy_d": 0.00312, "ho_e2e_nmse": 0.004553, "ho_g": 0.00101, "ho_u": 0.00153},
+      {"name": "pmcgx_k4_all", "sec": 311.8, "proxy_g": 0.00109, "proxy_u": 0.00164, "proxy_d": 0.00312, "ho_e2e_nmse": 0.004615, "ho_g": 0.00105, "ho_u": 0.00159, "note": "hurt by wvit"},
+      {"name": "pmcgx_k3_base", "sec": 287.0, "proxy_g": 0.00405, "proxy_u": 0.00611, "proxy_d": 0.01199, "ho_e2e_nmse": 0.017486, "ho_g": 0.00389, "ho_u": 0.00591}
+    ]
+  }
+}
