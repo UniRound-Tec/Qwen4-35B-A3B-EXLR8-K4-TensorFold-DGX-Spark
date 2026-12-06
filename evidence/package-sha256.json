@@ -6,8 +6,8 @@
       "size": 132
     },
     ".gitattributes": {
-      "sha256": "b0f1073d90a4ee21be93ab9ae277ad11676166080ca4b08a81e09207f2011253",
-      "size": 110
+      "sha256": "f6181104e1dfe4e3cef8d5f9448bbef8bb886c2c81671804f00730ebe74f75b7",
+      "size": 123
     },
     ".gitignore": {
       "sha256": "eae31866dc7df317be27bd6daa2dd6a2829d700cf24d23d9bf05a231052f84d8",
@@ -22,7 +22,7 @@
       "size": 11358
     },
     "README.md": {
-      "sha256": "a3a30e35f048b371a5ed98e95d03c4f0a4ac0e9541e429298619a4b5dd421866",
+      "sha256": "ed7b88c92c039fa999c8cbf835e8147f1e0b2e2a1210a6eb9bcf9dd4169fbed5",
       "size": 8611
     },
     "THIRD_PARTY_NOTICES.md": {
@@ -33,13 +33,13 @@
       "sha256": "c9f17fc0f54d7468cb997e664801a2b62748dcbb26b31a282a80e7ece0e89bd0",
       "size": 553245
     },
-    "assets/promo-banner.html": {
-      "sha256": "e8858396ab8cc81ed06b9acdf84133317b94e4d3b39f6732d24d97bb4b8ed6ec",
-      "size": 19473
+    "assets/promo-banner.jpg": {
+      "sha256": "d5daaf4f8f542a24f6cebdc98d58a88656b52117abd965f8ddc54855c0b69940",
+      "size": 603185
     },
-    "assets/promo-banner.png": {
-      "sha256": "37106cfc0ce3b61b5d10d9c342057841ca5ac6782208927fc60e1888e261fe63",
-      "size": 852099
+    "assets/promo-banner.prompt.txt": {
+      "sha256": "cbd304831b0a0c83ca7c7fe5fa0a533e9293cd15249d0278afb175a5f8203e6a",
+      "size": 1687
     },
     "config/defaults.json": {
       "sha256": "fe3c0e11d5d7ae203bde9cceaeed8d4c5200c7437c34aba2c7397f465531939a",
@@ -2083,5 +2083,5 @@
     }
   },
   "generated_at_utc": "2026-12-06T06:09:13Z",
-  "total_bytes": 8329986
+  "total_bytes": 8063299
 }

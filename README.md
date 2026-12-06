@@ -4,7 +4,7 @@
 
 A pure-source, reproducible deployment recipe for [`ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4`](https://huggingface.co/ZOFAR-LAB/Qwen4-35B-A3B-EXLR8-K4-V4) paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) on a single **NVIDIA DGX Spark (GB10, 128 GiB unified memory)**. Built on [`ashhart/TensorFold`](https://github.com/ashhart/TensorFold) (`v0.6.5`, Apache-2.0) and the [`kindlingai/exlr8`](https://github.com/kindlingai/exlr8) (`exlr8-v4` / `pmcgx`) specification — **zero prebuilt binary `.so` blobs, zero target Q4 requantization, and zero model weights or secrets included.**
 
-![Qwen4-35B-A3B EXLR8-K4-V4 on One DGX Spark — Decode, Prefill & Agent-Trace Calibration](assets/promo-banner.png)
+![Qwen4-35B-A3B EXLR8-K4-V4 on One DGX Spark — Decode, Prefill & Agent-Trace Calibration](assets/promo-banner.jpg)
 
 [Performance](#performance) · [What's Included](#whats-included) · [Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Validation](docs/VALIDATION.md) · [Attribution & Licenses](#attribution-and-licenses)
 

@@ -1,0 +1,9 @@
+[Pass 1 — Base Studio Layout]
+Generate one high-resolution 16:9 landscape promotional hero banner for an open-source LLM deployment README on GitHub and Hugging Face. Bright, high-key studio product photography (warm-alabaster and soft white seamless studio sweep, softbox daylight, realistic contact shadow, generous negative space). Upper-left: dark pill badge with warm gold dot "ONE DGX SPARK", main title "QWEN4-35B-A3B", secondary title "EXLR8-K4-V4", subtitle "Calibrated for Agents · TensorFold + Lossless DFlash2". Lower section: three frosted-white minimalist studio spec cards:
+- Card 1: "DECODE" / "253 tok/s" / "Math 253 · Vision 215 · Code 183"
+- Card 2: "PREFILL" / "4,184 tok/s" / "8K Cold · 99.7% Prefix Cache"
+- Card 3: "AGENT CALIBRATED" / "37.4% Traces" / "Open-SWE · GATC · Nemotron · 96.29% Top-1"
+Footer: "Single GB10 · TP=1 · 128 GiB Unified · 2200 MHz Cap · 1M Context · 20-bit pmcgx K4"
+
+[Pass 2 — Hardware Silhouette Correction]
+Edit Pass 1 to replace ONLY the tall cube on the upper right with strictly ONE very flat, thin, low-profile horizontal square desktop mini-PC matching true NVIDIA DGX Spark proportions (150 mm x 150 mm x 50.5 mm, 3:1 width-to-height ratio): satin-brushed champagne-gold / warm titanium anodized metal unibody with sleek chamfered corners and a wide, thin horizontal rectangular recessed front fascia featuring the 3D faceted metallic-gold and matte-charcoal geometric diamond/triangular origami lattice intake grille, resting flat with crisp contact shadow and subtle cobalt/gold optical light glint beneath the front edge. No invented brand logos. Preserve all typography, spec cards, and footer 100% identically.
