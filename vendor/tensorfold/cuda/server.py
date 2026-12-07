@@ -264,20 +264,22 @@ class App:
         if chat:
             if not isinstance(body.get("messages"), list):
                 raise RequestError("messages must be a list")
-            from tensorfold.server.prompts import has_images, prepare_images
+            from tensorfold.server.prompts import escape_tools_markers, has_images, prepare_images
 
-            def render(messages: list[dict[str, Any]], **images: bool) -> str:   # text renders as it always has
+            def render(messages: list[dict[str, Any]], *, tools_arg: Any = tools, **images: bool) -> str:   # text renders as it always has
                 try:
-                    return self.template.render(messages, tools=tools, enable_thinking=thinking, extra=kwargs,
+                    return self.template.render(messages, tools=tools_arg, enable_thinking=thinking, extra=kwargs,
                                                 **images)
                 except TemplateError as exc:     # the checkpoint's template refuses the request (``raise_exception``)
                     raise RequestError(f"the chat template rejected the request: {exc}") from exc
 
             if has_images(body["messages"]):
+                esc_tools, tool_lit = escape_tools_markers(self.vision, tools)
                 rendered = prepare_images(self.vision, body["messages"],
-                                          lambda messages: render(messages, allow_images=True),
+                                          lambda messages: render(messages, tools_arg=esc_tools, allow_images=True),
                                           context_limit=self._context_limit(),
-                                          limits=getattr(self, "image_limits", DEFAULT_LIMITS))
+                                          limits=getattr(self, "image_limits", DEFAULT_LIMITS),
+                                          extra_literal_markers=tool_lit or None)
                 return PreparedRequest(rendered.tokens, max_tokens, tools, thinking,
                                        self.sampling_for(body, rendered.tokens), ignore_eos=ignore_eos, stop=stop,
                                        vision=rendered.vision, grammar=compiled, think_budget=budget)

@@ -38,3 +38,8 @@ All modifications live directly inside `vendor/tensorfold/` as pure Python and J
 - **`cuda/markers.py`**: Retained shared root (`starts[1]`), adaptive message boundaries (1K spacing under 32K, 4K beyond 32K), last two message starts, and 4096/8192 prefill-aligned grid checkpoints inside large messages.
 - **`families/qwen4_exp/cuda/prefixes.py` & `multi_fill.py`**: Upgraded eviction from FIFO to hit-tracked true LRU with shared-root protection, per-slot stratified thinning (`MAX_PER_SLOT=16`), and background title-request bypass.
 - **`vision/images.py` & `vision/qwen_processing.py`**: Added thread-safe 64-entry CPU LRU caches for repeated `data:` URL image decoding and `QwenImageProcessor` patchify outputs.
+
+### 7. Literal Vision Marker Isolation in Multimodal Prompts
+- **`server/prompts.py`, `vision/qwen_processing.py`, `cuda/server.py`**:
+  - Escaped literal `<|image_pad|>` / `<|video_pad|>` substrings inside message text, `reasoning_content`, `tool_calls` arguments, tool outputs, and tool schemas into per-request pure-ASCII sentinels before Jinja chat-template rendering (zero-copy no-op when absent).
+  - After real image/video marker count validation and expansion, restored sentinels and encoded those literal strings with `allow_special=False` (ordinary BPE tokens via `tokenize_segment` or split-char fallback), preventing false HTTP 400 marker-count errors and stray media token IDs in `media_positions()` while preserving deterministic multi-turn prefix token IDs.

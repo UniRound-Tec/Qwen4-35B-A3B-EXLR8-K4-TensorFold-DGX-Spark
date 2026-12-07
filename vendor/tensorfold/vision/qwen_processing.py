@@ -179,9 +179,21 @@ class QwenImageProcessor:
         processor = ImageProcessor(**_processor_options(path, config["vision_config"]))
         return cls(config, processor, tokenizer)
 
+    def _encode_literal_marker(self, text: str) -> list[int]:
+        """Encode literal image/video marker text as normal BPE tokens (never special media token IDs)."""
+        if hasattr(self.tokenizer, "tokenize_segment"):
+            return [int(t) for t in self.tokenizer.tokenize_segment(text, allow_special=False)]
+        ids: list[int] = []
+        for part in (text[:1], text[1:]):
+            if part:
+                ids.extend(int(t) for t in self.tokenizer(
+                    part, add_special_tokens=False, return_attention_mask=False)["input_ids"])
+        return ids
+
     def prepare(self, rendered_prompt: str, images: Sequence[Any], *, videos: Sequence[Any] = (),
                 max_visual_tokens: int = 4096, max_prompt_tokens: int | None = None,
-                max_image_tokens: int | None = None) -> PreparedVisionPrompt:
+                max_image_tokens: int | None = None,
+                literal_markers: dict[str, str] | None = None) -> PreparedVisionPrompt:
         """Expand image (and video) markers and calculate request-local rotary metadata without touching the GPU.
         A video marker (``<|vision_start|><|video_pad|><|vision_end|>``) becomes one timestamped block a frame group,
         ``<t seconds><|vision_start|>pads<|vision_end|>``, as Qwen3-VL's processor writes it."""
@@ -261,8 +273,22 @@ class QwenImageProcessor:
                                         for t in video.timestamps(int(vision["temporal_patch_size"]))))
             else:
                 expanded.append(piece)
-        encoded = self.tokenizer("".join(expanded), add_special_tokens=False, return_attention_mask=False)
-        tokens = tuple(int(t) for t in encoded["input_ids"])
+        joined = "".join(expanded)
+        if literal_markers:
+            lit_re = re.compile("(" + "|".join(re.escape(k) for k in literal_markers) + ")")
+            tok_list: list[int] = []
+            for chunk in lit_re.split(joined):
+                if not chunk:
+                    continue
+                if chunk in literal_markers:
+                    tok_list.extend(self._encode_literal_marker(literal_markers[chunk]))
+                else:
+                    tok_list.extend(int(t) for t in self.tokenizer(
+                        chunk, add_special_tokens=False, return_attention_mask=False)["input_ids"])
+            tokens = tuple(tok_list)
+        else:
+            encoded = self.tokenizer(joined, add_special_tokens=False, return_attention_mask=False)
+            tokens = tuple(int(t) for t in encoded["input_ids"])
         if max_prompt_tokens is not None and len(tokens) > max_prompt_tokens:   # OpenAI's context_length_exceeded
             raise ValueError(f"{CONTEXT_LIMIT} {max_prompt_tokens} tokens: the expanded image prompt has {len(tokens)} "
                              "tokens, which exceeds the context window; reduce image resolution or prompt length")

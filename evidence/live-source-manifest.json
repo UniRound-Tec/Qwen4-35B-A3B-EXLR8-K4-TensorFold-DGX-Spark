@@ -410,8 +410,8 @@
       "size": 7923
     },
     "cuda/server.py": {
-      "sha256": "1368fb5828067e33d2777455c29299f0a68ebc5304dc99992b16a9526b97715c",
-      "size": 36369
+      "sha256": "97899c07720f415574ecc729ce839967401164b973d072fd3f043f763312baba",
+      "size": 36604
     },
     "cuda/streams.py": {
       "sha256": "379cee2b22ec8ba4032ca57245666fc1cf69d471bfe848408e3038bdd69a79e6",
@@ -1762,8 +1762,8 @@
       "size": 26756
     },
     "server/prompts.py": {
-      "sha256": "8d5355f9bc9142945c293db8e345f17ce6f324a79c46d64f4795f0d9c9ca1b3b",
-      "size": 4529
+      "sha256": "622d1d3446d762e39fb8eef1567c1e3090690cb81dabee56d25e02ab32de7285",
+      "size": 7650
     },
     "server/request_body.py": {
       "sha256": "8e36905f946669423924c2dfd18362d610db35156b78accaf5d13c47305a4695",
@@ -1902,8 +1902,8 @@
       "size": 5540
     },
     "vision/qwen_processing.py": {
-      "sha256": "272ce98026597268f25c0bfd267dd9370a5fdb7b788477be27242ab337023b96",
-      "size": 20772
+      "sha256": "cf92b1f1c8039c4aa187fbfcdd9cb6e0f19d3aed5acfe0df8450b9b31ec91922",
+      "size": 22092
     },
     "vision/rotary.py": {
       "sha256": "452d9b04ac63c0c5dc84ec6631dceda0ed8f249ecd471392124edd641c579421",
